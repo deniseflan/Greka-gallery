@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: #FDFCFA;
+  color: #2C2C2C;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant);
+  font-weight: 500;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(192, 157, 111, 0.3),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .gold-gradient-hover {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gold-gradient-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #C29D6F, #B08749, #9E7133);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gold-gradient-hover:hover::before {
+    opacity: 1;
+  }
+
+  .gold-gradient-hover > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .greca-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L45 15L30 30L15 15L30 0z M30 30L45 45L30 60L15 45L30 30z' fill='%23C29D6F' fill-opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .parallax {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-20 lg:py-32;
+  }
+
+  .btn-primary {
+    @apply px-8 py-4 bg-ivory-100 text-stone-700 font-medium tracking-wide transition-all duration-300 hover:bg-gradient-to-r hover:from-gold-400 hover:to-gold-500 hover:text-white hover:shadow-lg hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 border-2 border-gold-500 text-gold-600 font-medium tracking-wide transition-all duration-300 hover:bg-gold-500 hover:text-white hover:shadow-lg;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-2xl hover:-translate-y-2;
+  }
+
+  .heading-xl {
+    @apply text-5xl lg:text-7xl font-light tracking-tight;
+  }
+
+  .heading-lg {
+    @apply text-4xl lg:text-6xl font-light tracking-tight;
+  }
+
+  .heading-md {
+    @apply text-3xl lg:text-5xl font-light tracking-tight;
+  }
+
+  .heading-sm {
+    @apply text-2xl lg:text-4xl font-light tracking-tight;
+  }
+
+  .divider-gold {
+    @apply h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent my-12;
+  }
+}
